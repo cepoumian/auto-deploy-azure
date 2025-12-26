@@ -25,10 +25,9 @@ RUN updatedImports="$(jq '.imports[]|=sub("./src"; ".")' ./package.json)" && \
 COPY ./back/package-lock.json ./
 RUN npm ci --omit=dev
 
-EXPOSE 3001
-ENV PORT=3001
+
 ENV STATIC_FILES_PATH=./public
-ENV IS_API_MOCK=true
-ENV AUTH_SECRET=MY_AUTH_SECRET
+ENV IS_API_MOCK=false
+ENV CORS_ORIGIN=false
 
 CMD ["node", "index.js"]
